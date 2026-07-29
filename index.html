@@ -36,6 +36,7 @@ body{margin:0;background:var(--bg);color:var(--text);
   font-size:15px;line-height:1.65;transition:background .2s,color .2s}
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+.wrap.examwide{max-width:1160px}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border)}
@@ -119,6 +120,13 @@ pre.code{background:var(--code-bg);border:1px solid var(--border);border-radius:
   white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:1.75;color:var(--text)}
 
 /* ---------- navigator ---------- */
+.examlayout{display:flex;gap:18px;align-items:flex-start}
+.exammain{flex:1;min-width:0}
+.examside{width:236px;flex-shrink:0;position:sticky;top:64px}
+@media(max-width:860px){
+  .examlayout{flex-direction:column}
+  .examside{width:100%;position:static}
+}
 .navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
 .navbtn{aspect-ratio:1;border-radius:8px;border:1px solid var(--border);background:var(--surface);
   font-size:12.5px;font-weight:600;display:grid;place-items:center;position:relative;transition:.13s}
@@ -276,7 +284,7 @@ function toggleMark(id,el){
 
 /* ============ ROUTER ============ */
 let view='home';
-function go(v,arg){ view=v; window.scrollTo(0,0); ({home:vHome,setup:vSetup,exam:vExam,result:vResult,study:vStudy,marks:vMarks,stats:vStats}[v])(arg); }
+function go(v,arg){ view=v; window.scrollTo(0,0); $('#app').classList.toggle('examwide', v==='exam'); ({home:vHome,setup:vSetup,exam:vExam,result:vResult,study:vStudy,marks:vMarks,stats:vStats}[v])(arg); }
 
 /* ============ HOME ============ */
 function vHome(){
@@ -421,18 +429,21 @@ function vExam(){
 function renderExam(){
   const i=exam.cur, q=exam.qs[i], N=exam.n;
   const done = exam.ans.filter(a=>a!==null).length;
-  let h = '<div class="row" style="justify-content:space-between;margin-top:16px">'
+  let h = '<div class="examlayout"><div class="exammain">';
+  h += '<div class="row" style="justify-content:space-between;margin-top:16px">'
         + '<div class="hint">문항 <b style="color:var(--text)">'+(i+1)+'</b> / '+N+'</div>'
         + '<div class="hint">'+done+'문항 답변 완료</div></div>';
   h += qHTML(q,i,{mode:'answer',picked:exam.ans[i]});
-  h += '<div class="card"><h2 style="font-size:15px">문항 이동</h2><div class="navgrid">';
+  h += '</div>';
+  h += '<div class="examside"><div class="card"><h2 style="font-size:15px">문항 이동</h2><div class="navgrid">';
   for(let k=0;k<N;k++){
     let c='navbtn';
     if(k===i)c+=' cur'; else if(exam.ans[k]!==null)c+=' done';
     if(marks.has(exam.qs[k].id))c+=' mk';
     h+='<button class="'+c+'" onclick="jump('+k+')">'+(k+1)+'</button>';
   }
-  h+='</div><div class="hint" style="margin-top:10px">● 파란색 = 답변함 · 우상단 주황점 = 북마크</div></div>';
+  h+='</div><div class="hint" style="margin-top:10px">● 파란색 = 답변함 · 우상단 주황점 = 북마크</div></div></div>';
+  h += '</div>';
   $('#app').innerHTML=h;
   $('#foot').innerHTML='<div class="footbar"><div class="in">'
     + '<button class="btn ghost sm" onclick="jump('+(i-1)+')" '+(i===0?'disabled':'')+'>◀ 이전</button>'
