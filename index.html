@@ -286,7 +286,8 @@ function vHome(){
   const passCnt = history.filter(h=>h.score>=PASS).length;
   const avg = history.length? Math.round(history.reduce((s,h)=>s+h.score,0)/history.length):0;
   let h = '<h1>리눅스마스터 2급 1차</h1><p class="sub">족보 '+BANK.length+'문항 + 응용 '+ABANK.length+'문항 = 총 '+ALL.length+'문항 · '+CATS.length+'개 영역</p>'
-     + '<p class="sub"><a href="리눅스마스터2급_빈출이론정리.pdf" download>👉빈출 이론 요약본 다운로드하기</a></p>';
+     + '<p class="sub"><a href="리눅스마스터2급_빈출이론정리.pdf" download>👉빈출 이론 요약본 다운로드하기</a></p>'
+     + '<p class="sub"><a href="네트워크관리사2급_필기_정리본.pdf" download>👉네트워크 관리사 2급 빈출 이론 요약본 다운로드하기</a></p>';
   h += '<div class="statbar">'
      + '<div class="stat"><div class="v">'+ALL.length+'</div><div class="k">전체 문항</div></div>'
      + '<div class="stat"><div class="v">'+history.length+'</div><div class="k">응시 횟수</div></div>'
